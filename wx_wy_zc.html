@@ -1,0 +1,1331 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#137c70">
+<meta name="description" content="对照无锡市普通住宅物业服务七级标准，通过 25 道选择题，了解小区的物业服务水平、对应指导价和需要进一步核实的项目。">
+<title>无锡小区物业服务等级自测 · 锡居指南</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23098577'/%3E%3Cpath fill='none' stroke='white' stroke-width='3' d='M6 20L20 8L34 20M11 17V31H29V17M15 22L19 26L26 19'/%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:light;
+  --ink:#182f32;--title:#122f33;--muted:#65797d;--teal:#087c6c;--btn:#088875;
+  --line:#e2eae9;--tint:#e7f6f1;--paper:#fff;--back:#f5f8f8;--soft:#f2f6f6;
+  --width:1104px;--overlap:30px;--card-radius:19px;
+  font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  color:var(--ink);background:var(--back);font-size:16px;line-height:1.6;
+  font-synthesis:none;-webkit-font-smoothing:antialiased;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body,h1,h2,h3,p,dl,dd{margin:0}
+button,input,select{font:inherit;color:inherit}
+button,select,summary,label{touch-action:manipulation}
+button,a,input,select,summary,label{-webkit-tap-highlight-color:transparent}
+button,select{cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;background:none;padding:0;line-height:1.5;transition:color .16s,background .16s,border-color .16s,box-shadow .16s,transform .16s}
+button:disabled{cursor:default}
+button:active:not(:disabled){transform:translateY(1px)}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid #61b9ae;outline-offset:4px}
+[tabindex="-1"]:focus{outline:0}
+h1,h2,h3,strong,b{font-weight:700}
+.ic{width:20px;height:20px;stroke:currentColor;stroke-width:1.85;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;vertical-align:-.2em}
+.wrap{width:min(var(--width),100% - 88px);margin-inline:auto}
+.topbar{position:relative;background:white;z-index:1}
+.bar,.branding,.brand,.location,.topactions,.facts,.facts span{display:flex;align-items:center}
+.bar{height:72px;justify-content:space-between}
+.brand{gap:10px;color:#143b39;letter-spacing:1px;font-size:22px;font-weight:700;white-space:nowrap}
+.brand>svg{margin-left:-3px}
+.location{margin-left:22px;color:#576c70;font-size:14px}
+.location:before,.topactions button+button:before,.facts span+span:before{content:'';display:block;width:1px;height:16px;background:#dce5e4}
+.location:before{height:19px;margin-right:21px}
+.location .ic{width:16px;height:16px;margin-right:5px}
+.location span:before{content:'·';margin:0 7px;font-weight:700}
+.topactions{gap:24px;color:#375154;font-size:15px;font-weight:500}
+.topactions button{height:44px}
+.topactions button+button:before{margin-right:16px}
+.topactions .ic{width:19px;height:19px;stroke-width:1.8}
+.topactions button:hover,.textbtn:hover:not(:disabled){color:var(--teal)}
+.hero{position:relative;isolation:isolate;height:242px;overflow:hidden;background:linear-gradient(100deg,#e1f4ef 0%,#e9f7f3 31%,transparent 63%),linear-gradient(to bottom,#d1efee,#ecf8ef 56%,#bbded5)}
+.hero:after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(96deg,#e1f4ef 0%,#e9f7f3 calc(50% - 150px),transparent calc(50% + 70px))}
+.landscape{display:block;height:100%;width:auto;position:absolute;z-index:-2;bottom:0;left:calc(50% - 195px)}
+.intro{height:100%;padding-bottom:calc(var(--overlap) + 5px);position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+h1{font-size:clamp(32px,3vw,40px);color:#113f40;line-height:1.35;letter-spacing:1px}
+.intro>p{margin-top:11px;font-size:16px;letter-spacing:.1px;color:#476762}
+.facts{gap:19px;margin-top:22px;color:#365f59;font-size:14px;font-weight:500}
+.facts span{gap:7px}
+.facts .ic{color:var(--teal);width:17px;height:17px}
+.facts span+span:before{margin-right:11px;background:#bedbd2;height:13px}
+.sheet{position:relative;display:grid;grid-template-columns:272px minmax(0,1fr);align-items:start;gap:24px;margin-top:calc(0px - var(--overlap))}
+.card{border:1px solid #e4ebe9;border-radius:var(--card-radius);box-shadow:0 4px 16px #17363506,0 1px 3px #17363503;background:var(--paper)}
+.tracker{padding:26px 17px 12px}
+.track-head,.q-top,.q-foot,.compare-header,.modal-head,.mapfoot,.look-cap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.track-head{margin-inline:9px}
+.track-head h2{font-size:18px;letter-spacing:.2px}
+.track-head>span{font-size:15px;color:#6c8183;font-variant-numeric:tabular-nums}
+.track-head b{color:var(--teal);font-size:20px;margin-right:1px}
+.rail,.mobile-progress{height:7px;background:#ebf1f0;border-radius:12px;overflow:hidden}
+.rail{margin:14px 9px 25px}
+.rail>div,.mobile-progress>span{display:block;height:100%;border-radius:inherit;background:#10a18c;transition:width .25s ease}
+.groups{display:grid;gap:6px}
+.group{justify-content:flex-start;gap:14px;min-height:52px;padding:0 15px;border-radius:10px;color:#4c5e63;font-size:16px;letter-spacing:.2px;text-align:left}
+.group .ic{color:#728485;width:21px;height:21px;stroke-width:1.8}
+.subcount{margin-left:auto;font-size:14px;letter-spacing:.6px;color:#748486;font-weight:400;font-variant-numeric:tabular-nums}
+.group:hover{background:#f4f8f7}
+.group[aria-current]{color:var(--teal);background:#e6f6f1;font-weight:700}
+.group[aria-current] .ic,.group[aria-current] .subcount{color:#068373}
+.restart{margin:20px 8px 0;display:flex;justify-content:center;padding:6px 0 0;border-top:1px solid var(--line)}
+.textbtn{color:#5c7174;min-height:42px;gap:7px;font-size:14px}
+.textbtn .ic{width:17px;height:17px}
+.restart .textbtn{width:100%;font-size:14px;min-height:46px}
+.local{display:flex;align-items:center;justify-content:center;gap:7px;color:#718482;font-size:13px;margin-top:18px}
+.local .ic{width:15px;height:15px}
+.quiz{padding:28px 36px 29px;min-width:0}
+.tagline{display:flex;align-items:center;gap:13px}
+.tag{border-radius:7px;font-size:14px;line-height:30px;padding:0 12px;font-weight:600;letter-spacing:.4px;color:#087c6c;background:#e3f6ef}
+.q-index{font-size:14px;color:#6a7e81}
+.q-index b{font-weight:600}
+.m-total,.mobile-progress{display:none}
+.gridbtn{min-height:32px;font-size:14px;color:#537074}
+.gridbtn .ic{width:17px;height:17px;stroke-width:1.9}
+.quiz h2{margin-top:19px;font-size:24px;letter-spacing:.2px;line-height:1.48;color:var(--title);text-wrap:balance}
+#hint{margin-top:7px;color:#67797d;font-size:15px;line-height:1.7}
+.answers{margin-top:24px;display:grid;gap:12px}
+.choice{display:flex;position:relative;align-items:center;gap:15px;color:#293f43;cursor:pointer;min-height:58px;padding:10px 19px 10px 15px;border:1px solid #dce5e4;border-radius:12px;font-size:16px;line-height:1.55;transition:background .15s,border-color .15s,box-shadow .15s}
+.choice input,.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.choice input{opacity:0;margin:0}
+.choice:has(input:focus-visible){outline:3px solid #74c6ba;outline-offset:2px}
+.keylet{flex:0 0 30px;height:30px;line-height:30px;text-align:center;font-size:15px;font-weight:600;background:#eff4f4;color:#506669;border-radius:8px}
+.tick{margin-left:auto;border:1.6px solid #c8d4d4;border-radius:50%;width:20px;height:20px;flex-shrink:0;display:grid;place-items:center;background:white}
+.tick .ic{width:14px;height:14px;color:white;stroke-width:3;opacity:0}
+@media (hover:hover){.choice:hover{background:#f6fcfa;border-color:#74bdb0}.choice:hover .tick{border-color:#3f9c8e}}
+.choice.chosen{background:#ebf9f5;border-color:#0b9984;box-shadow:inset 0 0 0 .5px #0b9984;color:#095e55}
+.chosen .keylet,.chosen .tick{background:var(--btn);color:#fff;border-color:var(--btn)}
+.chosen .ic{opacity:1}
+.q-foot{border-top:1px solid var(--line);margin-top:27px;padding-top:22px}
+.btn{font-size:15px;font-weight:600;border-radius:10px;padding:0 20px;min-height:46px;white-space:nowrap}
+.btn .ic{width:18px;height:18px;stroke-width:2}
+.secondary{border:1px solid #d9e4e2;color:#3d585a;background:#fff}
+.secondary:hover:not(:disabled){border-color:#8bbcb4;color:#06796a;background:#f4fbf9}
+.secondary:disabled{color:#a6b4b5;border-color:#e4eae9;background:#fafbfb}
+.forward,.result-actions,.confirm{display:flex;align-items:center;gap:25px}
+.uncertain{font-size:15px;letter-spacing:.15px}
+.skipped{color:#9a6219}
+.primary{color:#fff;background:var(--btn);box-shadow:0 3px 7px #00766616}
+.primary:hover:not(:disabled){background:#076f61;box-shadow:0 3px 10px #00645624}
+.primary:disabled{background:#94bcb5;box-shadow:none}
+.q-foot .primary{min-width:132px;gap:16px;font-size:16px}
+.foot{margin-top:29px;margin-bottom:26px;text-align:center;color:#738483;font-size:13px;line-height:1.9}
+.foot a{color:#557776}
+.foot .ic,.sources .ic,.look-cap .ic{width:13px;height:13px;margin:0 2px 0 4px;vertical-align:-.1em}
+.toast{position:fixed;z-index:10;left:50%;bottom:10vh;transform:translateX(-50%);padding:12px 20px;color:white;background:#173c39f5;font-size:15px;text-align:center;width:max-content;max-width:90vw;border-radius:12px;box-shadow:0 6px 32px #183c3c1f;pointer-events:none}
+/* 答题卡、参考文件与对照表 */
+html:has(dialog[open]){overflow:hidden}
+dialog{border:0;border-radius:20px;background:white;color:var(--ink);padding:0;box-shadow:0 22px 82px #0c3b3838;max-height:min(87dvh,850px);width:min(670px,100% - 36px);max-width:none;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgb(16 47 47 / 38%);backdrop-filter:blur(3px)}
+.modal-head{flex:none;padding:20px 26px 17px 30px;border-bottom:1px solid var(--line)}
+.modal-head h2{font-size:21px;letter-spacing:.3px}
+.close{color:var(--muted);height:34px;width:34px;border-radius:50%;background:var(--soft)}
+.close:hover{background:#e5efec;color:var(--ink)}
+.close .ic{width:18px}
+.modal-content{padding:22px 30px 28px;overflow-y:auto;overscroll-behavior:contain;line-height:1.8;font-size:15px;color:#465d60}
+.modal-content p+p,.sources p,.method p{margin-top:10px}
+.modal-content h3,.explanation h3{font-size:17px;margin:21px 0 8px;color:var(--title)}
+.modal-content>h3:first-child,.explanation h3:first-child{margin-top:0}
+.method ol{padding-left:22px}
+.method li+li{margin-top:7px}
+.sources{border-top:1px solid var(--line);margin-top:23px}
+.source-sub,.fine{color:var(--muted);font-size:14px;line-height:1.75}
+.confirm-box{width:min(430px,100% - 36px)}
+.confirm{justify-content:flex-end;gap:12px;margin-top:24px}
+.legend,.legend span,.maprow,.maprow h3,.maprow>div{display:flex;align-items:center}
+.legend{gap:18px;color:var(--muted);font-size:13px;margin:17px 0 18px;flex-wrap:wrap}
+.legend span{gap:6px}
+.legend i,.maprow button{border:1px solid #dbe5e3;border-radius:8px}
+.legend i{width:14px;height:14px;border-radius:4px}
+.maprow{padding:11px 0;gap:24px}
+.maprow h3{margin:0;gap:8px;font-size:15px;white-space:nowrap}
+.maprow h3 .ic{width:18px;color:var(--teal)}
+.maprow>div{gap:10px;flex:1}
+.maprow button{flex:0 0 43px;height:42px;font-size:15px;color:#657b7c;font-variant-numeric:tabular-nums}
+.map .ok{border-color:#c8eee2;background:#dff6ee;color:#007366}
+.map .skip{border-color:#f8d698;background:#fff3d9;color:#945515}
+.map .na{border-color:#e2e7eb;background:#e9eef3;color:#617283}
+.maprow button.here,.maprow button:hover{box-shadow:inset 0 0 0 1px var(--teal);border-color:var(--teal)}
+.mapfoot{border-top:1px solid var(--line);padding-top:19px;margin-top:17px}
+.mapfoot .textbtn{color:var(--teal)}
+.prices{margin:17px 0 10px;border-spacing:0;border-collapse:separate;width:100%;text-align:center;font-size:14px;line-height:1.5;border:1px solid #dceae6;border-radius:12px;overflow:hidden}
+.prices :is(th,td){padding:9px 3px;color:#334f50}
+.prices thead th{background:#e4f5ee;color:#116858}
+.prices tbody td:nth-child(2){color:var(--teal);font-weight:700}
+.prices tr+tr>*{border-top:1px solid #e5eeeb}
+.level-buttons{display:flex;gap:7px;margin:14px 0}
+.level-buttons button,.filters button{background:#f4f7f7;border:1px solid #e7edeb;border-radius:8px;font-size:14px;min-height:39px}
+.level-buttons button{flex:1}
+button[aria-pressed=true],.filters button[aria-pressed=true]{background:#dff6ee;border-color:#63bfad;color:#006e5f;font-weight:600}
+.look-cap{margin:17px 0 10px}
+.look-cap a{font-size:13px}
+summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:15px;list-style:none;font-weight:600;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary .ic{width:17px;color:var(--muted)}
+details[open]>summary .ic{transform:rotate(180deg)}
+.look-block{border-top:1px solid var(--line)}
+.look-block summary{padding:12px 0}
+.look-block dl{padding-bottom:12px;font-size:14px}
+.look-block dl div{display:grid;grid-template-columns:95px 1fr;gap:8px;padding:5px 0}
+.look-block dt{color:var(--muted)}
+/* 结果页 */
+.sheet.report-mode{display:block;max-width:986px}
+.show-report .intro{max-width:986px}
+.show-report .hero{height:196px}
+.show-report .landscape{top:auto;bottom:-15px;height:220px}
+.report{display:grid;gap:20px}
+.report .card{padding:28px 34px}
+.report h2{font-size:21px;display:flex;align-items:center;gap:10px}
+.report h2 .ic{color:var(--teal);width:22px;height:22px}
+.result-head{position:relative}
+.result-pair{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:22px;margin:2px 0 16px}
+.result-pair>:only-child{grid-column:1/-1}
+.result-label{font-size:15px;color:var(--muted);font-weight:500}
+#reportTitle,.fee strong{font-size:36px;line-height:1.4;color:var(--teal);margin-top:4px}
+.fee{border-left:1px solid #dbe4e1;padding-left:38px}
+.fee p{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px;font-size:15px;color:#4e6767}
+.fee strong{font-size:34px}
+.counts{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:17px}
+.counts strong{color:var(--teal)}
+.summary-note{font-size:16px;margin-top:6px}
+.scope-note{margin-top:14px;display:flex;align-items:flex-start;gap:9px;color:#476b65;background:#eef8f5;padding:12px 15px;border-radius:10px;font-size:14px;line-height:1.75}
+.scope-note .ic{width:16px;margin-top:2px}
+.result-actions{margin-top:23px;gap:12px;flex-wrap:wrap}
+.result-actions .textbtn{margin-left:auto}
+.group-results{display:grid;gap:16px;margin:21px 0}
+.group-result{display:grid;align-items:center;gap:18px;grid-template-columns:125px 54px 1fr 140px;font-size:15px}
+.category{display:flex;align-items:center;gap:11px;color:#334d51}
+.category .ic{color:#62827f;width:19px}
+.num{font-size:14px;color:var(--muted)}
+.group-result strong{text-align:right;color:var(--teal)}
+.scale{display:flex;gap:5px}
+.scale i{flex:1;height:10px;background:#edf2f1;border-radius:4px}
+.scale .under{background:#b6e3d8}
+.scale .hit{background:#159680}
+.compare-header label{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+select{background:white;border:1px solid #afccc7;border-radius:8px;font-weight:600;color:var(--teal);padding:8px 28px 8px 12px;font-size:15px}
+.compare-header+.print-compare{display:none}
+.compare-section>.fine{margin-top:9px}
+.filters{margin:19px 0;display:flex;gap:9px;flex-wrap:wrap}
+.filters button{min-height:36px;font-weight:400;padding:6px 13px;color:#456062}
+.filters button:hover,.level-buttons button:hover{border-color:#76b9ad}
+.table-head,.compare-row{display:grid;grid-template-columns:135px minmax(0,1.14fr) minmax(0,1fr) 142px;gap:17px;align-items:center;padding:15px 14px;font-size:14px}
+.table-head{background:var(--soft);border-radius:9px;color:#5a7475;padding-block:11px;font-weight:600}
+.compare-row{border-bottom:1px solid var(--line)}
+.compare-row small{display:none}
+.compare-row .req,.compare-row .your-answer{color:#486364}
+.item-title{font-weight:600}
+.item-title span{font-size:12px;font-weight:500;color:#829695;margin-right:10px}
+.statusbox{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.statusbox .textbtn{color:var(--teal);min-height:30px}
+.status{display:inline-flex;align-items:center;justify-content:center;padding:4px 8px;border-radius:6px;font-size:13px;white-space:nowrap;background:#edf2f2;color:#5b7073}
+.status.pass{color:#027161;background:#e5f7f0}
+.status.gap{color:#a04716;background:#fff0e4}
+.status.unknown{color:#835f21;background:#fff6db}
+.empty-list{padding:32px;text-align:center;color:var(--muted)}
+.endnote{margin-top:18px}
+.report .explanation{padding:20px 34px}
+.explanation .method,.explanation .sources{margin-top:20px;color:#496162;font-size:15px;line-height:1.85}
+@media (min-width:1700px){
+  :root{--width:1160px}
+  .hero{height:262px}
+  .sheet{grid-template-columns:286px minmax(0,1fr);gap:28px}
+  .choice{min-height:61px}
+}
+@media (min-width:860px) and (max-height:849px){
+  :root{--overlap:24px}
+  .bar{height:62px}
+  .brand{font-size:21px}
+  .brand>svg{width:37px}
+  .hero{height:204px}
+  .landscape{height:215px;left:calc(50% - 166px)}
+  h1{font-size:34px}
+  .intro>p{font-size:15px;margin-top:7px}
+  .facts{margin-top:14px}
+  .quiz{padding:22px 31px}
+  .quiz h2{margin-top:14px;font-size:22px}
+  #hint{margin-top:5px}
+  .answers{margin-top:17px;gap:10px}
+  .choice{min-height:51px;padding:8px 15px}
+  .keylet{height:28px;line-height:28px;flex-basis:28px}
+  .q-foot{margin-top:20px;padding-top:18px}
+  .btn{min-height:43px}
+  .tracker{padding-top:20px;padding-bottom:9px}
+  .rail{margin-block:10px 18px}
+  .group{min-height:46px}
+  .restart{margin-top:16px}
+  .local{margin-top:14px}
+  .foot{margin-top:21px}
+}
+@media(min-width:860px) and (max-height:740px){
+  .hero{height:181px}
+  .landscape{height:197px}
+  .intro{padding-bottom:21px}
+  .intro h1{font-size:32px}
+  .quiz{padding-block:19px}
+  .choice{min-height:48px}
+  .q-foot{margin-top:16px;padding-top:16px}
+}
+@media(min-width:860px) and (max-width:1080px){
+  .sheet{grid-template-columns:233px minmax(0,1fr);gap:18px}
+  .wrap{width:calc(100% - 58px)}
+  .quiz{padding-inline:25px}
+  .tracker{padding-inline:12px}
+  .group{gap:10px}
+  .intro>p{font-size:14px}
+  .intro h1{font-size:32px}
+  .landscape{left:calc(50% - 175px)}
+  .hero:after{background:linear-gradient(95deg,#e1f4ef 0%,#e9f7f3 calc(50% - 86px),transparent calc(50% + 85px))}
+}
+@media (max-width:859px){
+  :root{--overlap:21px;--card-radius:16px}
+  .wrap{width:calc(100% - 44px)}
+  .bar{height:64px}
+  .brand{font-size:20px;gap:6px}
+  .brand>svg{width:35px}
+  .location{margin-left:13px;font-size:13px}
+  .location:before{margin-right:13px}
+  .topactions{font-size:14px;gap:15px}
+  .topactions button+button:before{margin-right:7px}
+  .hero,.show-report .hero{height:184px}
+  .landscape,.show-report .landscape{left:calc(50% - 94px);height:166px;bottom:0}
+  .hero:after{background:linear-gradient(95deg,#e1f4ef 0%,#e9f7f3 calc(50% - 52px),transparent calc(50% + 112px))}
+  h1{font-size:29px}
+  .intro>p{display:none}
+  .facts{font-size:13px;gap:10px;margin-top:16px}
+  .facts span{gap:5px}
+  .facts span+span:before{margin-right:5px}
+  .intro:before{content:'无锡市 · 普通住宅';font-size:13px;color:var(--teal);margin-bottom:6px;letter-spacing:.8px;font-weight:600}
+  .location{display:none}
+  .sheet{grid-template-columns:minmax(0,1fr);gap:0}
+  .quiz{grid-row:1;padding:22px 25px}
+  .side{grid-row:2;display:flex;align-items:center;justify-content:space-between;flex-direction:row-reverse;margin-top:8px;padding:0 8px}
+  .tracker{background:transparent;box-shadow:none;border:none;padding:0}
+  .track-head,.rail,.groups{display:none}
+  .restart,.local{padding:0;margin:0;border:0}
+  .restart .textbtn,.local{font-size:13px}
+  .mobile-progress{display:block;height:5px;margin-top:14px}
+  .m-total{display:inline}
+  .quiz h2{font-size:22px}
+  .foot{margin-top:17px}
+  .report .card{padding:22px 24px}
+  .group-result{grid-template-columns:105px 36px 1fr 114px}
+  .table-head,.compare-row{grid-template-columns:111px 1fr 1fr 135px;gap:12px;padding-inline:6px}
+  .status{padding:3px 6px}
+  .item-title span{margin-right:5px}
+  .report .explanation{padding-block:16px}
+}
+@media (max-width:680px){
+  .report{gap:14px}
+  .report .card{padding:19px}
+  .report h2{font-size:18px;gap:7px}
+  .report h2 .ic{width:18px;height:18px}
+  .result-pair{grid-template-columns:1fr;gap:4px}
+  #reportTitle{font-size:30px;margin-block:0 9px}
+  .fee{border:0;padding:0;display:flex;align-items:center;flex-wrap:wrap;gap:0 9px}
+  .fee strong{font-size:20px}
+  .fee p{gap:4px}
+  .result-label,.fee p,.counts{font-size:13px}
+  .counts{padding-top:12px;line-height:1.9}
+  .counts span{display:block;height:0}
+  .summary-note{font-size:15px}
+  .scope-note{font-size:13px;padding:11px 12px}
+  .result-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+  .result-actions .primary{grid-column:1/-1}
+  .result-actions .btn{padding-inline:8px;font-size:14px}
+  .result-actions .textbtn{grid-column:1/-1;margin:auto}
+  .group-result{grid-template-columns:auto auto 1fr;gap:7px 13px;font-size:14px}
+  .group-result strong{grid-area:1/3}
+  .category{gap:8px}
+  .num{font-size:13px}
+  .scale{grid-area:2/1/3/4}
+  .scale i{height:7px}
+  .group-results{margin:15px 0}
+  .fine{font-size:13px}
+  .compare-header{flex-wrap:wrap;gap:7px}
+  .compare-header label{font-size:13px;gap:6px}
+  select{padding:7px 12px;font-size:14px}
+  .filters{gap:6px;margin-block:14px}
+  .filters button{font-size:13px;min-height:35px;padding:6px 9px}
+  .table-head{display:none}
+  .compare-row{padding:16px 0;border-bottom:0;border-top:1px solid var(--line);grid-template-columns:1fr auto;gap:7px}
+  .item-title{font-size:15px}
+  .item-title span{margin-right:7px}
+  .statusbox{grid-area:1/2;gap:12px}
+  .your-answer,.req{grid-column:1/-1;display:grid;grid-template-columns:62px 1fr;gap:6px}
+  .compare-row small{display:block;font-size:13px;color:var(--muted)}
+  .endnote{margin-top:0}
+  .explanation .method,.explanation .sources{font-size:14px}
+  .report .explanation{font-size:15px;padding-block:15px}
+  dialog{width:calc(100% - 24px);max-height:90vh;max-height:90dvh;border-radius:16px}
+  .modal-head{padding:14px 16px 14px 20px}
+  .modal-head h2{font-size:18px}
+  .modal-content{padding:16px 19px 21px;font-size:14px}
+  .modal-content h3{font-size:16px}
+  .level-buttons{gap:4px}
+  .level-buttons button{font-size:13px;border-radius:6px}
+  .look-cap,.prices,.source-sub{font-size:13px}
+  .map .maprow{display:block;padding:5px 0 8px}
+  .maprow h3{margin:0 0 8px;font-size:14px}
+  .maprow>div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+  .maprow button{height:37px;font-size:14px}
+  .legend{gap:7px 13px;margin:13px 0}
+  .legend span{gap:4px;font-size:12px}
+  .mapfoot{padding-top:13px;margin-top:10px;flex-wrap:wrap}
+  .mapfoot .btn{font-size:14px;padding-inline:14px}
+  .mapfoot .textbtn{font-size:13px}
+  .mapfoot .btn .ic{display:none}
+}
+@media (max-width:599px){
+  :root{--overlap:17px;--card-radius:15px}
+  .wrap{width:calc(100% - 28px)}
+  .bar{height:58px}
+  .brand{font-size:17px;gap:5px;letter-spacing:.5px}
+  .brand>svg{width:32px;height:32px}
+  .topactions{gap:14px;font-size:13px}
+  .topactions button{gap:4px}
+  .topactions .ic{width:16px;height:16px}
+  .topactions button+button:before{display:none}
+  .hero,.show-report .hero{height:188px;background:linear-gradient(#e3f6f2,#d1f0eb)}
+  .landscape,.show-report .landscape{height:clamp(113px,28vw,138px);left:calc(50% - clamp(230px,56vw,284px));bottom:0}
+  .hero:after{display:none}
+  .intro{padding:15px 0 0;justify-content:flex-start;align-items:center}
+  .intro:before{display:none}
+  #mainTitle:before{content:'无锡'}
+  h1{font-size:clamp(23px,6.3vw,29px);letter-spacing:.7px}
+  .facts{margin-top:6px;gap:9px;font-size:12px;color:#385e58}
+  .facts .ic{width:14px;height:14px}
+  .facts span+span:before{height:11px}
+  .show-report .hero{height:166px}
+  .quiz{padding:17px 17px 16px}
+  .tagline{gap:10px}
+  .tag{font-size:13px;line-height:26px;padding:0 9px;border-radius:6px}
+  .q-index,.gridbtn{font-size:13px}
+  .gridbtn .ic{width:16px}
+  .mobile-progress{margin-top:11px}
+  .quiz h2{margin-top:15px;font-size:20px;line-height:1.5}
+  #hint{font-size:14px;line-height:1.65;margin-top:6px}
+  .answers{gap:10px;margin-top:17px}
+  .choice{font-size:15px;gap:10px;min-height:54px;padding:11px 12px;line-height:1.55;border-radius:10px}
+  .keylet{flex-basis:26px;height:26px;line-height:26px;font-size:14px;border-radius:7px}
+  .tick{height:18px;width:18px}
+  .q-foot{margin-top:18px;padding-top:15px;gap:7px}
+  .btn{font-size:14px;gap:5px;min-height:43px;border-radius:9px;padding-inline:13px}
+  .btn .ic{width:16px;height:16px}
+  .forward{gap:14px}
+  .q-foot .primary{font-size:14px;min-width:95px;gap:8px}
+  .q-foot .textbtn{font-size:13px}
+  .foot{font-size:12px;margin-top:12px;line-height:1.75}
+  .foot .ic{width:12px;margin-left:2px}
+}
+@media(min-width:440px) and (max-width:599px){
+  .hero{height:calc(79px + 26vw)}
+  .show-report .hero{height:calc(54px + 26vw)}
+  .landscape,.show-report .landscape{height:26vw;left:-3%}
+}
+@media(max-width:389px){
+  .wrap{width:calc(100% - 22px)}
+  .topactions{gap:10px}
+  .topactions button{font-size:12px}
+  .topactions .ic{width:15px;height:15px}
+  .quiz{padding:14px}
+  .quiz h2{font-size:19px}
+  .q-foot .btn{padding-inline:10px}
+  .q-foot .primary{min-width:81px;gap:6px}
+  .forward{gap:11px}
+  .side{padding-inline:3px}
+  .choice{padding:10px;gap:9px}
+  .local,.restart .textbtn{font-size:12px}
+  .maprow>div{gap:6px}
+  .report .card{padding:15px}
+}
+@media(max-width:357px){
+  .quiz h2{font-size:clamp(17px,5.45vw,19px);letter-spacing:0}
+  .q-foot .btn .ic,.topactions .ic{display:none}
+  .q-foot .textbtn{font-size:12px}
+  .q-foot .primary{min-width:68px}
+  .forward{gap:8px}
+  .modal-content{padding-inline:13px}
+  .level-buttons{gap:2px}
+  .level-buttons button,.look-cap,.look-cap a{font-size:12px}
+  .statusbox{gap:5px}
+  .item-title,.statusbox .textbtn{font-size:13px}
+  .status{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@page{size:A4;margin:15mm 14mm}
+@media print{
+  *{box-shadow:none!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  html,body{background:white;margin:0;font-size:11pt}
+  .topbar,.landscape,.hero:after,#facts,.side,.q-foot,.result-actions,.filters,.explanation,.compare-header label,.empty-list,.statusbox button,.intro:before,.toast,dialog{display:none!important}
+  .hero,.show-report .hero,.wrap,.sheet,.report,.report .card{display:block;background:white;margin:0;padding:0;width:100%;max-width:none;height:auto;border:none}
+  .intro h1{font-size:20pt;margin:0 0 6mm}
+  .intro>p{display:none}
+  .report .card{margin-bottom:6mm}
+  .report h2{font-size:14pt}
+  #reportTitle,.fee strong{font-size:19pt}
+  .result-pair{display:flex;align-items:flex-start}
+  .fee{display:block;padding-left:1cm}
+  .result-head,.summary,.compare-row,.group-result{break-inside:avoid}
+  .compare-header{break-after:avoid}
+  .compare-header+.print-compare{display:block;margin-top:2mm}
+  .compare-section>.fine{display:none}
+  .group-result{grid-template-columns:3cm 1.2cm 1fr 3.5cm;gap:10px}
+  .group-result strong,.scale{grid-area:auto}
+  .group-results{gap:7px}
+  .table-head,.compare-row,.compare-row[hidden]{display:grid!important;grid-template-columns:3cm 1fr 1fr 2.8cm;font-size:9pt;gap:7px;padding:8px 5px;border-bottom:1px solid #dadede;border-top:0}
+  .compare-row>div{display:block;grid-area:auto}
+  .compare-row small{display:none}
+  .status{font-size:9pt}
+  .counts span{display:inline}
+  .foot{display:block;margin-top:6mm;font-size:9pt}
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
+ <symbol id="ic-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+ <symbol id="ic-book" viewBox="0 0 24 24"><path d="M12 6c-3-2.1-6.7-2.4-10-1.2v14c3.3-1.2 7-.9 10 1.2 3-2.1 6.7-2.4 10-1.2v-14C18.7 3.6 15 3.9 12 6v14Z"/></symbol>
+ <symbol id="ic-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.1a2.8 2.8 0 0 1 5.6.3c0 2-3 2.5-3 4.2M11.9 17h.1"/></symbol>
+ <symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol>
+ <symbol id="ic-layers" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+ <symbol id="ic-clipboard" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1.4"/><path d="M7.5 4h-2a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2M8 11h8M8 16h6"/></symbol>
+ <symbol id="ic-external" viewBox="0 0 24 24"><path d="M15 3h6v6m-10 4L21 3M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></symbol>
+ <symbol id="ic-headset" viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 1 1 18 0v6c0 3-2 4.5-6.3 4.5M12 21.5h2.6"/><rect x="2.5" y="10.5" width="5" height="7.5" rx="2"/><rect x="16.5" y="10.5" width="5" height="7.5" rx="2"/></symbol>
+ <symbol id="ic-sparkles" viewBox="0 0 24 24"><path d="M10.4 5.8c.7 5.2 2.2 7.1 7.4 8.2-5.2 1.1-6.7 2.5-7.4 8-1.2-5.4-2.3-6.8-7.9-8C8 12.9 9.3 11 10.4 5.8ZM18 1.8v7m-3.5-3.5h7M4 3v4M2 5h4"/></symbol>
+ <symbol id="ic-wrench" viewBox="0 0 24 24"><path d="M21.1 5.7a6.4 6.4 0 0 1-7.8 8.5l-6.4 6.4a2.4 2.4 0 1 1-3.5-3.4l6.5-6.5a6.4 6.4 0 0 1 8.3-7.9L14 6.9l3 3 4.1-4.2Z"/></symbol>
+ <symbol id="ic-leaf" viewBox="0 0 24 24"><path d="M6.5 18a8 8 0 0 1 3.1-14C14 3.2 17.7 4.6 21 2c0 8 1.2 16.8-9 17.7A8 8 0 0 1 6.5 18ZM2.5 22c2.2-6.1 6.8-9.2 12.9-13"/></symbol>
+ <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 2.1c-2.7 1.8-6.4 3-8.5 3.2v6.2c0 5.5 3.9 8.8 8.5 10.5 4.6-1.7 8.5-5 8.5-10.5V5.3C18.4 5.1 14.7 3.9 12 2.1ZM8.4 11.8l2.4 2.5 4.9-5"/></symbol>
+ <symbol id="ic-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+ <symbol id="ic-reset" viewBox="0 0 24 24"><path d="M3.2 10a9 9 0 1 1 2.6 8.5M3.2 4.2V10H9"/></symbol>
+ <symbol id="ic-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11"/></symbol>
+ <symbol id="ic-left" viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></symbol>
+ <symbol id="ic-right" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+ <symbol id="ic-skip" viewBox="0 0 24 24"><path d="M4 6l6 6-6 6M12 6l6 6-6 6"/></symbol>
+ <symbol id="ic-cross" viewBox="0 0 24 24"><path d="M5.5 5.5l13 13m0-13-13 13"/></symbol>
+ <symbol id="ic-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+ <symbol id="ic-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 15v2"/></symbol>
+ <symbol id="ic-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6ZM17 11.7h1"/></symbol>
+ <symbol id="ic-note" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.2"/></symbol>
+ <symbol id="ic-edit" viewBox="0 0 24 24"><path d="M3 21l1-5L17 3a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L8 20ZM15 5l4 4"/></symbol>
+ <symbol id="ic-chart" viewBox="0 0 24 24"><path d="M3.5 3v17h17M8 14v2M13 8v8M18 5v11"/></symbol>
+</defs></svg>
+<header class="topbar">
+  <div class="wrap bar">
+    <div class="branding">
+      <div class="brand">
+        <svg viewBox="0 0 44 44" width="41" height="41" aria-hidden="true">
+          <path d="M3.5 19.8L21.6 5.3L39.7 19.6V29.8Q33 30.3 27.8 32.7L27.8 19L21.6 13.8L15.4 19V25C13 24.4 10.3 24 7.3 24V17" fill="#0b8d7b"/>
+          <path fill="#006e64" d="M28 19L39.7 29.8L27.8 32.7Z"/>
+          <path d="M4 26C16 26 21 33 28 33.8C33 34.3 37 32.7 40.3 31.4Q33 39 23 38.2C14 37.7 10 32 4 32Z" fill="#087d70"/>
+          <path d="M4 34.5Q9 34.8 17.7 40.2Q9 39.4 4 38Z" fill="#53b795"/>
+          <path d="M18.5 19.9H24.5V27.1H18.5Z" fill="#f4b25c"/>
+          <path d="M21.5 19.9V27.1M18.5 23.5H24.5" stroke="white" stroke-width="1.1"/>
+        </svg>
+        锡居指南
+      </div>
+      <span class="location"><i data-ic="pin"></i>无锡市<span>普通住宅</span></span>
+    </div>
+    <nav class="topactions" aria-label="测评参考">
+      <button type="button" data-do="standards"><i data-ic="book"></i>等级与收费</button>
+      <button type="button" data-do="info"><i data-ic="help"></i>测评说明</button>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="mainTitle">
+    <svg class="landscape" aria-hidden="true" width="1950" height="264" viewBox="0 0 1950 264" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+ <defs>
+  <linearGradient id="water" x2="0" y2="1"><stop stop-color="#c5e8de"/><stop offset="1" stop-color="#94d5ce"/></linearGradient>
+  <linearGradient id="ridges" x2="0" y2="1"><stop stop-color="#8acac2"/><stop offset="1" stop-color="#c2e5d7"/></linearGradient>
+  <linearGradient id="sun" x2=".4" y2="1"><stop stop-color="#ffce76"/><stop offset="1" stop-color="#ffeabe"/></linearGradient>
+  <linearGradient id="facade" x2=".2" y2="1"><stop stop-color="#fffdf1"/><stop offset="1" stop-color="#fff6e4"/></linearGradient>
+  <linearGradient id="glass" x2=".25" y2="1"><stop stop-color="#6aa7a4"/><stop offset="1" stop-color="#286678"/></linearGradient>
+  <g id="cloud" fill="#fff">
+    <path d="M0 17H159Q158 13 134 13C123 13 121 7 111 8Q106 8 102 10C87 -6 64 -1 57 10Q44 6 37 13C25 15 5 13 0 17Z"/>
+    <path d="M24 21H69m11 0h8" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g id="wing" fill="#377d81"><path d="M0 0Q9 -1 15 5Q20 -4 32 -6C22 -1 18 4 15 10Q10 3 0 0"/></g>
+  <g id="crown">
+    <path fill="currentColor" d="M-5 0C-19 0 -24 -10 -20 -21C-24 -28 -17 -42 -12 -43Q-2 -64 11 -47Q18 -43 18 -31C29 -20 22 -5 13 -3Q6 1 -5 0Z"/>
+    <path fill="white" opacity=".16" d="M-20 -21C-24 -28 -17 -42 -12 -43Q-2 -64 11 -47Q-6 -52 -9 -31Z"/>
+    <path d="M1 13L0 -38M0 -19L-10 -28M0 -10L11 -22" stroke="#22675e" opacity=".78" fill="none" stroke-width="1.75" stroke-linecap="round"/>
+  </g>
+  <g id="poplar">
+    <path fill="currentColor" d="M0 0Q-17 1 -10 -33Q-3 -76 4 -59C11 -47 21 0 0 0Z"/>
+    <path d="M0 12V-40M0 -10L-6 -21M0 -16L6 -28" fill="none" stroke="#216d67" stroke-width="1.6"/>
+  </g>
+  <g id="trees">
+    <use xlink:href="#crown" transform="translate(0 -2) scale(.65 .78)" color="#51a883"/>
+    <use xlink:href="#poplar" transform="translate(18 -2) scale(.8 1)" color="#78b987"/>
+    <use xlink:href="#crown" transform="translate(49 2) scale(1.17 .9)" color="#2b9378"/>
+    <use xlink:href="#crown" transform="translate(72 3) scale(.9 .66)" color="#84bf80"/>
+    <use xlink:href="#poplar" transform="translate(87 -9) scale(.73 .9)" color="#298980"/>
+    <use xlink:href="#crown" transform="translate(112 4) scale(1.1)" color="#64b097"/>
+    <use xlink:href="#crown" transform="translate(137 1) scale(.8 .68)" color="#afcb6b"/>
+  </g>
+  <g id="block">
+    <rect x="10" y="-10" width="36" height="12" fill="#fffbee"/>
+    <path fill="#86bdb6" d="M46 -10L61 -6V4H46Z"/>
+    <path fill="url(#facade)" d="M0 0H61V149H0Z"/>
+    <path fill="#9accc3" d="M61 0L87 8V149H61Z"/>
+    <path fill="#c1dfd2" d="M61 0L75 4V149H61Z"/>
+    <path fill="#6badaa" d="M74 7L82 9V144H74Z"/>
+    <path d="M-3 0H62L89 8M8 -10H47L63 -6" fill="none" stroke="#458989" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="4" y="4" width="18" height="137" fill="#d7e7dc"/>
+    <rect x="36" y="4" width="19" height="137" fill="#e8ece0"/>
+    <g id="windows">
+      <path fill="url(#glass)" d="M5 0H21V9H5ZM26 0H32V9H26ZM37 0H54V9H37ZM65 1L70 3V12L65 10ZM75 4L81 6V15L75 13Z"/>
+      <path fill="none" d="M12 0V9M47 0V9" stroke="#d6ede7" stroke-width="1.5"/>
+      <path fill="#3b8589" d="M2 7H24V10H2ZM35 7H56V10H35Z"/>
+      <path fill="#fffdf0" d="M1 7H23V9H1ZM34 7H55V9H34Z"/>
+      <path d="M74 14L82 16V19L74 17" fill="#a9cfc5"/>
+    </g>
+    <g transform="translate(0 6)">
+      <use xlink:href="#windows" y="15"/><use xlink:href="#windows" y="30"/>
+      <use xlink:href="#windows" y="45"/><use xlink:href="#windows" y="60"/>
+      <use xlink:href="#windows" y="75"/><use xlink:href="#windows" y="90"/>
+      <use xlink:href="#windows" y="105"/><use xlink:href="#windows" y="120"/>
+    </g>
+    <path d="M0 0H61V5H0Z" fill="#fffcee"/>
+    <g transform="translate(0 6)"><use xlink:href="#windows"/></g>
+    <path fill="#efab61" d="M26 36H32V45H26ZM47 66H53V73H47Z"/>
+  </g>
+  <g id="home">
+    <path fill="#c4ded1" d="M0 0H101V67H0Z"/>
+    <path fill="#fff9e5" d="M28 0H101V67H28Z"/>
+    <path fill="#ecf4e7" d="M0 0H33V67H0Z"/>
+    <path fill="#b6d1c2" d="M31 1H99V9H31Z"/>
+    <path fill="#25606a" d="M-7 1L17 -16H87L108 1H30L16 -10L3 2Z"/>
+    <path fill="#3e7e7d" d="M17 -16H88L108 1H30Z"/>
+    <path stroke="#205960" d="M-7 1L15 -16H88M29 1H108" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path stroke="#568d87" d="M23 -15L35 -1M30 -15L42 -1M37 -15L49 -1M44 -15L56 -1M51 -15L63 -1M58 -15L70 -1M65 -15L77 -1M72 -15L84 -1M79 -15L91 -1" fill="none"/>
+    <path fill="#397778" d="M10 10H22V24H10ZM10 38H22V52H10ZM39 10H53V25H39ZM61 10H74V25H61ZM82 10H95V25H82ZM39 39H53V56H39ZM61 39H74V67H61ZM82 39H95V56H82Z"/>
+    <path stroke="#fbf8e5" d="M16 10V24M16 38V52M46 10V25M67 10V25M89 10V25M46 39V56M89 39V56"/>
+    <path fill="#1f5b65" d="M-2 28H105V32H-2Z"/>
+    <path fill="#e9ac60" d="M61 11H66V19H61ZM12 40H15V48H12Z"/>
+  </g>
+  <g id="eaves">
+    <path d="M-16 0Q-7 2 0 -7Q7 2 16 0L11 3H-11Z" fill="#357c79"/>
+    <path d="M-8 3H8V10H-8Z" fill="#ebc18a"/>
+    <path d="M-8 3H8V5H-8ZM-5 4H-3V9H-5ZM-1 4H1V9H-1ZM3 4H5V9H3Z" fill="#4c8780"/>
+  </g>
+  <g id="pagoda">
+    <path d="M0 -14V2" stroke="#367b74" stroke-width="1.3"/><circle cy="-8" r="1.8" fill="#357b78"/>
+    <use xlink:href="#eaves" transform="scale(.62 .8)"/>
+    <use xlink:href="#eaves" transform="translate(0 7) scale(.72 .8)"/>
+    <use xlink:href="#eaves" transform="translate(0 15) scale(.82 .82)"/>
+    <use xlink:href="#eaves" transform="translate(0 23) scale(.9 .9)"/>
+    <use xlink:href="#eaves" transform="translate(0 32) scale(1 .95)"/>
+    <use xlink:href="#eaves" transform="translate(0 41) scale(1.1 1.1)"/>
+    <use xlink:href="#eaves" transform="translate(0 52) scale(1.25 1.35)"/>
+  </g>
+  <g id="sail">
+    <path d="M0 0V-32" stroke="#5e8782" stroke-width="1.2"/>
+    <path fill="#fffcf1" d="M-2 -28Q-10 -21 -12 -4H-2Z"/>
+    <path fill="#f4b361" d="M2 -24V-4H11Z"/>
+    <path d="M-14 -2H14L10 2H-8Z" fill="#467979"/>
+  </g>
+ </defs>
+ <g>
+  <circle cx="447" cy="82" r="46" fill="#fffceb" opacity=".32"/>
+  <circle cx="447" cy="82" r="36" fill="url(#sun)"/>
+  <g opacity=".7"><use xlink:href="#cloud" x="430" y="68"/><use xlink:href="#cloud" transform="translate(182 74) scale(.68)"/><use xlink:href="#cloud" transform="translate(786 13) scale(.8)"/></g>
+  <path fill="#c0e4dc" d="M-20 141Q83 105 151 130Q180 139 225 108Q260 83 307 120L374 136Q437 116 475 106C517 94 554 56 617 82Q650 88 703 70Q734 68 798 95C873 109 906 33 978 74L1090 98V247H0Z"/>
+  <path fill="url(#ridges)" d="M0 123Q98 129 141 155Q200 160 277 129Q318 111 359 125C412 143 425 113 469 119C547 127 592 69 694 117L929 116L1062 71V234H0Z"/>
+  <g fill="#8ac4be" opacity=".68">
+    <path d="M455 154V116H470V106H487V154H490V93H512V157H518V106H546V89H568V153H593V177H455Z"/>
+    <path d="M762 149V75H783V68H807V140H819V90H847V123H875V82H892V145H898V65H929V153H987V90H1009V169H762Z"/>
+  </g>
+  <use xlink:href="#pagoda" transform="translate(318 66) scale(.9)"/>
+  <path fill="#61afa2" d="M80 181C157 148 184 192 250 147Q288 118 301 124Q306 116 320 121Q342 118 373 147Q395 158 420 147C465 127 514 152 554 156V192H80Z"/>
+  <path fill="#40988a" opacity=".7" d="M178 174C283 174 292 126 332 139C366 146 375 174 417 161C444 151 459 149 486 169L529 185H178Z"/>
+  <use xlink:href="#trees" transform="translate(401 175) scale(.26)"/>
+  <use xlink:href="#trees" transform="translate(440 175) scale(.36)"/>
+  <path fill="url(#water)" d="M0 176H1050V264H0Z"/>
+  <path fill="none" stroke="#fffeee" stroke-width="1.6" stroke-linecap="round" opacity=".88" d="M0 179H255M273 179H290M22 190H138M165 185H205M218 185H238M137 216H212M194 227H223M253 221H270M103 211H125M414 182H493M409 186H431M435 186H444M459 191H481M368 229H424M451 233H518M438 225H479M201 202H234M335 219H365"/>
+  <path fill="#78c5b9" opacity=".48" d="M389 181H483L462 186L510 191L473 196L589 187L691 187L597 228L530 225L540 219L469 211L507 202Z"/>
+  <use xlink:href="#sail" transform="translate(227 198) scale(.77)"/>
+  <use xlink:href="#sail" transform="translate(427 196) scale(.51)"/>
+  <g transform="translate(254 208)">
+    <path fill="#6cb6ad" opacity=".5" d="M-30 0H159V3H117L111 11L99 6H84L87 4H45L39 11L28 8L18 4H-13Z"/>
+    <path d="M-3 0V-6Q21 -8 42 -22Q65 -37 89 -22Q114 -6 143 -6V0H128A14 10 0 0 0 100 0H91A25 22 0 0 0 41 0H32A14 10 0 0 0 4 0Z" fill="#54928c"/>
+    <path d="M-6 -7Q18 -10 41 -24Q66 -40 91 -24Q112 -11 144 -7V-2H130A14 11 0 0 0 102 -1H93A25 23 0 0 0 43 -1H34A14 11 0 0 0 6 -1H-6Z" fill="#fff8df"/>
+    <g stroke="#fff8df" stroke-linecap="round" fill="none">
+      <path d="M-6 -13Q13 -13 39 -29Q67 -45 92 -29Q115 -15 144 -13" stroke-width="2"/>
+      <path d="M4 -7V-15M17 -10V-19M29 -15V-25M41 -22V-32M54 -26V-37M67 -27V-38M80 -26V-36M93 -20V-31M106 -14V-24M120 -10V-19M133 -6V-16" stroke-width="2.6"/>
+    </g>
+  </g>
+  <use xlink:href="#trees" transform="translate(187 207) scale(.48 .42)"/>
+  <use xlink:href="#trees" transform="translate(392 208) scale(.6 .5)"/>
+  <path d="M113 211L155 205L193 206L211 202L254 204L269 210Z" fill="#5ead90"/>
+  <path d="M366 211L401 202H459L482 213Z" fill="#5ba98c"/>
+  <g transform="translate(443 171) scale(.48)">
+    <use xlink:href="#home"/><use xlink:href="#home" x="94" y="-7"/>
+  </g>
+  <g opacity=".77"><use xlink:href="#block" transform="translate(548 88) scale(.63 .65)"/><use xlink:href="#block" transform="translate(777 78) scale(.75 .81)"/></g>
+  <use xlink:href="#block" transform="translate(603 53) scale(.87 .99)"/>
+  <use xlink:href="#block" transform="translate(734 62) scale(.8 .96)"/>
+  <use xlink:href="#block" transform="translate(682 85) scale(1 .83)"/>
+  <use xlink:href="#block" transform="translate(856 43) scale(1.08 1.15)"/>
+  <use xlink:href="#trees" transform="translate(527 172) scale(.83)"/>
+  <use xlink:href="#trees" transform="translate(723 184) scale(1.2)"/>
+  <use xlink:href="#home" transform="translate(521 154) scale(.86 .91)"/>
+  <use xlink:href="#home" transform="translate(632 145) scale(1 .99)"/>
+  <use xlink:href="#home" transform="translate(601 177) scale(.74 .61)"/>
+  <use xlink:href="#trees" transform="translate(459 209) scale(.62 .65)"/>
+  <use xlink:href="#trees" transform="translate(734 210) scale(1 1.3)"/>
+  <use xlink:href="#crown" transform="translate(593 210) scale(.79 1.14)" color="#3f9d78"/>
+  <use xlink:href="#poplar" transform="translate(559 207) scale(.95 .99)" color="#318a70"/>
+  <use xlink:href="#crown" transform="translate(683 212) scale(.74 .63)" color="#9ec865"/>
+  <use xlink:href="#crown" transform="translate(803 177) scale(1.4 1.35)" color="#ffc37f"/>
+  <use xlink:href="#trees" transform="translate(820 209) scale(1.9 2)"/>
+  <path fill="#238572" d="M434 213C460 198 496 212 508 208Q563 194 599 210Q652 203 679 210Q711 190 743 198C790 194 821 127 892 152L1050 98V264H685Z"/>
+  <path fill="#fcf8df" d="M433 213H712L668 218H473ZM512 219H742L711 223Z"/>
+  <g transform="translate(662 232)">
+    <path fill="#126e64" d="M-142 20C-131 -14 -94 -12 -72 -2C-55 -31 -28 -34 -6 -20Q37 -54 65 -33Q87 -70 119 -51Q135 -83 177 -58Q230 -99 269 -73L393 -127V48H-168Z"/>
+    <path fill="#499f75" d="M21 5Q46 -28 68 -15Q76 -36 99 -22Q116 -18 130 0M125 6C148 -39 193 -44 211 -19Q239 -66 267 -38Q293 -63 326 -41L393 17Z"/>
+  </g>
+  <use xlink:href="#wing" transform="translate(364 57) scale(.65) rotate(8)"/>
+  <use xlink:href="#wing" transform="translate(341 43) scale(.36) rotate(-12)"/>
+  <use xlink:href="#wing" transform="translate(386 38) scale(.47) rotate(-3)"/>
+  <path fill="#b7e0d4" d="M990 85Q1030 67 1090 79Q1150 90 1227 68T1380 83T1510 76L1950 60V264H990Z"/>
+  <path fill="#78bdb0" d="M988 113Q1090 79 1150 132Q1230 182 1340 107T1510 145L1950 109V264H988Z"/>
+  <path fill="#268776" d="M949 176Q1023 121 1089 145T1247 138T1500 159L1950 151V264H949Z"/>
+  <use xlink:href="#trees" transform="translate(970 182) scale(2.3 1.8)"/>
+  <use xlink:href="#trees" transform="translate(1294 189) scale(2.3 1.6)"/>
+  <use xlink:href="#crown" transform="translate(1037 160) scale(1.67 1.99)" color="#7ab675"/>
+  <use xlink:href="#crown" transform="translate(1154 183) scale(2.9 2.91)" color="#348d78"/>
+  <path fill="#116d63" d="M906 197Q920 154 953 166C985 99 1033 126 1047 145Q1098 113 1152 149Q1223 89 1291 151Q1341 142 1364 171Q1432 143 1536 182L1950 137V264H917Z"/>
+  <path fill="#318e72" d="M959 264Q963 200 1011 213Q1027 167 1060 180Q1096 134 1146 188Q1209 157 1229 211Q1282 150 1320 209Q1373 182 1410 218Q1507 169 1600 220L1950 184V264Z"/>
+  <path fill="#0e625e" d="M851 264Q891 211 943 236Q973 179 1006 210C1036 179 1097 201 1100 232Q1158 205 1222 239Q1294 181 1376 235L1950 213V264Z"/>
+ </g>
+</svg>
+    <div class="wrap intro">
+      <h1 id="mainTitle">小区物业服务等级自测</h1>
+      <p id="tagline">按小区日常服务情况作答，了解最接近的服务等级和参考收费。</p>
+      <div class="facts" id="facts"><span><i data-ic="clipboard"></i>25 道单选题</span><span><i data-ic="layers"></i>5 类服务</span><span><i data-ic="clock"></i>约 3 分钟</span></div>
+    </div>
+  </section>
+  <div class="wrap sheet" id="sheet">
+    <noscript><div class="card">请在浏览器中启用 JavaScript 后打开此文件。答题和计算都在本机完成。</div></noscript>
+  </div>
+</main>
+<footer class="wrap foot">
+  <p>依据 <a href="https://dpc.wuxi.gov.cn/doc/2020/03/18/3296335.shtml" target="_blank" rel="noopener noreferrer">《无锡市物业服务收费管理实施办法》附件二<i data-ic="external"></i></a> 编制</p>
+  <p>结果仅供自查，服务等级及实际收费请核对合同和小区公示。</p>
+</footer>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<div id="live" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="toast" id="toast" hidden></div>
+<script>
+'use strict';
+// 题库按《无锡市物业服务收费管理实施办法》附件二整理，仅选取可观察的分项。
+// 每行依次为该档起始等级、居民选项、对照时显示的要求。null 表示该级没有单列本题指标。
+// 同一项未另设更高要求时，区间延续到下个门槛前。0 是未达到一级该项的自测标记。
+const sections = [
+  ['综合服务','headset'], ['清洁管理','sparkles'], ['设施维护','wrench'],
+  ['绿化养护','leaf'], ['安全防范','shield']
+];
+const prices = [0,0.50,0.80,1.10,1.40,1.70,2.10,2.50];
+const grades = ['低于一级','一级','二级','三级','四级','五级','六级','七级'];
+const questions = [];
+function add(section, topic, title, help, choices, na=''){
+  const bands = choices.map(([lo,label,target],i)=>({
+    lo, hi:i===0 ? 7 : choices[i-1][0]-1, label, target
+  }));
+  questions.push({section,topic,title,help,bands,na,id:questions.length});
+}
+add(0,'急修到场','紧急报修后，物业通常多久到场？','以公共水管爆裂为例，请估算从物业接到报修到维修人员抵达的时间。',[
+  [4,'30 分钟以内','半小时内到场'],
+  [2,'超过 30 分钟，1 小时以内','1 小时内到场'],
+  [1,'超过 1 小时才到场','受理报修，未限定到场时间'],
+  [0,'物业不受理这类紧急报修','']
+]);
+add(0,'接待时间','物业服务中心通常在什么时间接待住户？','看办理业务的时间，不算门卫值班。若符合多项，选最上面的一项。',[
+  [7,'周一到周日，每天接待至少 12 小时','每天接待 12 小时'],
+  [6,'周一到周日，每天接待至少 10 小时','每天接待 10 小时'],
+  [5,'工作日每天至少 10 小时，周末两天有人值班','周一至周五每天 10 小时，周末值班'],
+  [4,'工作日每天至少 8 小时，周末两天有人值班','周一至周五每天 8 小时，周末值班'],
+  [1,'工作日每天至少 8 小时，周末不一定有人','周一至周五每天 8 小时'],
+  [0,'工作日无法保证每天接待 8 小时','']
+]);
+add(0,'一般维修','普通报修后，物业一般多久能修好？','只看物业负责的一般维修，不算紧急抢修或另约时间上门的情况。',[
+  [5,'1 天内修好','1 天内完成'],
+  [3,'超过 1 天，3 天内修好','3 天内完成'],
+  [2,'超过 3 天，4 天内修好','4 天内完成'],
+  [1,'受理报修，但超过 4 天仍未修好','受理报修，未限定完工时间'],
+  [0,'物业不受理一般报修','']
+]);
+add(0,'投诉处理','住户投诉后，物业通常多久会答复并处理？','按实际收到处理答复的时间选，自动回复或仅登记不算。',[
+  [7,'24 小时内','24 小时内答复处理'],
+  [6,'超过 1 天，2 天内','2 天内答复处理'],
+  [4,'超过 2 天，3 天内','3 天内答复处理'],
+  [3,'超过 3 天，4 天内','4 天内答复处理'],
+  [2,'超过 4 天，1 周内','1 周内答复处理'],
+  [1,'超过 1 周后有答复和处理','有答复处理，未限定天数'],
+  [0,'一直没有答复或处理','']
+]);
+add(0,'分摊公示','公共水电费的分摊情况多久公布一次？','可查看公告栏或业主平台。这里问的是小区公共区域的用水用电，不是自家账单。',[
+  [5,'每季度至少一次','每季度公布'],
+  [2,'每半年至少一次，少于每季度一次','每半年公布'],
+  [1,'每年至少一次，少于每半年一次','每年公布'],
+  [0,'超过一年才公布，或从不公布','']
+],'小区没有公共水电分摊');
+add(0,'社区活动','过去一年，物业组织了几次社区活动？','例如邻里节、节日联欢、亲子活动。只算物业参与组织的活动。',[
+  [6,'2 次或更多','每年至少 2 次'],
+  [3,'1 次','每年至少 1 次'],
+  [1,'没有组织过',null]
+]);
+
+add(1,'楼道清扫','楼层通道和楼梯台阶多久打扫一次？','湿拖指用拖把等清洁地面。请从上到下，选清扫和湿拖都能做到的第一项。',[
+  [7,'每天清扫，也每天拖洗','每天清扫、拖洗'],
+  [6,'每天清扫，每周至少湿拖一次','每天清扫，每周湿拖'],
+  [5,'每天清扫，每月至少湿拖一次','每天清扫，每月湿拖'],
+  [4,'每周至少清扫 2 次','每周清扫 2 次'],
+  [2,'每周清扫 1 次','每周清扫'],
+  [1,'每半个月清扫 1 次','每半月清扫'],
+  [0,'不到每半个月 1 次','']
+]);
+add(1,'垃圾清运','公共垃圾桶里的垃圾每天清运几次？','按垃圾桶、果皮箱实际收走垃圾的次数选，不算只在周围捡拾垃圾。',[
+  [4,'每天至少 2 次','每天收集或清运 2 次'],
+  [1,'每天 1 次','每天收集或清运 1 次'],
+  [0,'做不到每天清运','']
+]);
+add(1,'车库清扫','共用车库的地面通常多久清扫一次？','从上往下选择能稳定达到的频率。没有车库可选最后一项。',[
+  [7,'每天至少 1 次','每天清扫'],
+  [6,'每周至少 2 次','每周清扫 2 次'],
+  [4,'每周 1 次','每周清扫'],
+  [3,'每半个月 1 次','每半月清扫'],
+  [2,'每月 1 次','每月清扫'],
+  [1,'不到每月 1 次',null]
+],'小区没有共用车库');
+add(1,'健身设施','室外健身器材、儿童游乐设施多久清洁一次？','看公共休闲设施本身的擦洗频率，不算只清扫旁边的地面。',[
+  [5,'每天至少 1 次','每天清洁'],
+  [4,'每周至少 2 次，但没有每天清洁','每周清洁 2 次'],
+  [3,'每周 1 次','每周清洁'],
+  [1,'不到每周 1 次',null]
+],'小区没有这类设施');
+add(1,'卫生消杀','物业多久安排一次灭蚊、灭鼠等消杀？','可参考近一年的消杀公告或作业记录。请选各季节都能达到的第一项。',[
+  [7,'平时至少每月 1 次，夏季至少每半个月 1 次','每月 1 次，夏季每半月 1 次'],
+  [5,'平时至少每两个月 1 次，夏季至少每月 1 次','每两个月 1 次，夏季每月 1 次'],
+  [4,'每年至少 3 次','每年 3 次'],
+  [3,'每年 2 次','每年 2 次'],
+  [1,'每年 1 次','每年 1 次'],
+  [0,'一年内没有消杀','']
+]);
+add(1,'电梯保洁','电梯轿厢和电梯厅平时怎么保洁？','请查看保洁记录，从上往下选能全部满足的第一项。只知道日常清扫、不确定打蜡情况时可跳过。',[
+  [7,'轿厢保持干净，白天反复清洁电梯厅，门壁每半月打蜡','日间循环保洁电梯厅，门壁每半月打蜡'],
+  [6,'每天清洁轿厢，门壁至少每月打蜡一次','每天清洁轿厢，门壁每月打蜡'],
+  [4,'每天清洁轿厢，门壁至少每季度打蜡一次','每天清洁轿厢，门壁每季度打蜡'],
+  [1,'每天清扫轿厢，门壁打蜡不到每季度一次','每天清扫轿厢'],
+  [0,'做不到每天清扫轿厢','']
+],'小区没有电梯');
+
+add(2,'道路与井盖','物业如何巡查和维修路面、路沿及井盖？','可参考巡查记录或报修经历。如果只知道维修情况、不了解巡查频率，可以跳过。',[
+  [7,'每周至少巡查一次，发现损坏及时修','每周巡查，及时维修'],
+  [4,'每月至少巡查一次，发现损坏及时修','每月巡查，及时维修'],
+  [3,'每季度至少巡查一次，发现损坏及时修','每季度巡查，及时维修'],
+  [2,'巡查少于每季度一次，发现损坏能及时修','发现损坏及时维修'],
+  [1,'发现损坏会修，但经常拖延','发现损坏会维修'],
+  [0,'发现损坏也不修','']
+]);
+add(2,'公区照明','夜晚应该亮的公共照明灯，有多少能正常亮？','可按多次观察估算，排除按时关闭、尚未触发的感应灯。只知道灯具大多完好时，可跳过本题。',[
+  [7,'至少 99%，每 100 盏最多 1 盏不亮','亮灯率至少 99%'],
+  [5,'达到 95% 但不到 99%，每 100 盏有 2 至 5 盏不亮','亮灯率至少 95%'],
+  [2,'低于 95%，灯具有维护，损坏后会修复','维护灯具完好，未限定亮灯率'],
+  [1,'低于 95%，且有灯具长期损坏、无人维护',null]
+]);
+add(2,'设施巡查','单元门、楼道等共用设施多久巡查一次？','可查看单元门附近的物业巡检表。本题只问设施巡查，不算日常保洁和保安巡逻。',[
+  [6,'每天至少 1 次','每天巡查'],
+  [5,'每周至少 1 次，但没有每天巡查','每周巡查'],
+  [2,'每月至少 1 次，但不到每周 1 次','每月巡查'],
+  [1,'不到每月 1 次，或没有巡查',null]
+]);
+add(2,'水箱清洗','小区的生活饮用水池或水箱多久清洗消毒一次？','可查看清洗公告或记录。本题只比较清洗消毒的频率，水质检测结果需另外核实。',[
+  [4,'至少每半年一次','每半年清洗消毒'],
+  [1,'至少每年一次，少于每半年一次','每年清洗消毒'],
+  [0,'达不到每年一次','']
+],'无生活水箱或不由物业负责');
+
+add(3,'草坪修剪','物业每年大约修剪几次草坪、灌木或花坛？','可按最近一年的养护情况回忆。多种植物修剪次数不同时，按次数较少的一类选。',[
+  [6,'每年 4 次或更多','每年修剪 4 次'],
+  [3,'每年 3 次','每年修剪 3 次'],
+  [1,'每年 2 次','每年修剪 2 次'],
+  [0,'每年不足 2 次','']
+],'小区没有这类绿化');
+add(3,'乔木修剪','小区的高大树木每年修剪几次？','这里的乔木指有明显主干的树木，例如香樟、银杏，不包括矮灌木和绿篱。',[
+  [6,'每年 3 次或更多','每年修剪 3 次'],
+  [4,'每年 2 次','每年修剪 2 次'],
+  [1,'每年 1 次','每年修剪 1 次'],
+  [0,'不到每年 1 次','']
+],'小区没有乔木');
+add(3,'景观清洁','凉亭、假山等园林景观多久清洁一次？','按一年中能稳定维持的频率，从上往下选择第一项。',[
+  [7,'每周至少 1 次','每周清洁'],
+  [6,'每月至少 1 次','每月清洁'],
+  [5,'每两个月至少 1 次','每两个月清洁'],
+  [4,'每季度至少 1 次','每季度清洁'],
+  [3,'每半年至少 1 次','每半年清洁'],
+  [2,'每年至少 1 次','每年清洁'],
+  [1,'不到每年 1 次',null]
+],'小区没有园林景观小品');
+add(3,'水面清捞','人工湖或喷水池的水面多久清捞一次？','只看打捞树叶、漂浮物等日常工作。季节性开放的水景按开放期间估计。',[
+  [6,'每天至少 1 次','每天清捞'],
+  [5,'每周至少 1 次，但不到每天 1 次','每周清捞'],
+  [4,'每月至少 1 次，但不到每周 1 次','每月清捞'],
+  [2,'每季度至少 1 次，但不到每月 1 次','每季度清捞'],
+  [1,'不到每季度 1 次',null]
+],'小区没有这类水景');
+
+add(4,'门岗值守','小区主出入口的门岗平时如何值守？','按正常班次的实际情况选择。24 小时值守包括夜里有人在岗。',[
+  [4,'全天至少 2 人值守，有交接班和外来车辆登记','全天至少 2 人，记录交接班及外来车辆'],
+  [2,'主出入口全天有人值守，有详细交接班记录','全天有人值守，记录交接班'],
+  [1,'至少一个主出入口全天能通行，有人值守','至少一个主出入口全天通行并值守'],
+  [0,'没有能全天通行并有人值守的主出入口','']
+]);
+add(4,'站立执勤','门岗保安每天站立执勤的时间大约有多长？','只算在出入口站岗的时间，不算在岗亭内坐班或外出巡逻。',[
+  [7,'每天至少 10 小时','每天立岗至少 10 小时'],
+  [6,'每天至少 8 小时，不足 10 小时','立岗至少 8 小时'],
+  [5,'每天不足 8 小时，早晚高峰立岗至少 2 小时','早晚高峰立岗至少 2 小时'],
+  [1,'低于以上频率，或没有固定立岗',null]
+]);
+add(4,'保安巡逻','保安通常多久在小区巡逻一次？','重点部位包括道路、楼栋出入口和地下车库等。可参考巡更记录，从上往下选第一项。',[
+  [7,'每 2 小时一次，用巡更器按点打卡，正常到点误差不超过 3 分钟','每 2 小时，用巡更器按点巡查，误差不超过 3 分钟'],
+  [6,'昼夜每 2 小时巡查一次，监控中心有记录','昼夜每 2 小时，监控中心有记录'],
+  [5,'白天每 2 小时、夜间每 3 小时一次，有记录','日间每 2 小时，夜间每 3 小时，有记录'],
+  [2,'白天至少 4 次、夜间重点区域至少 2 次，有记录','白天 4 次，夜间重点部位 2 次，有记录'],
+  [1,'不定时巡逻，夜间重点区域至少一次','不定时巡逻，夜间重点部位 1 次'],
+  [0,'夜间重点区域也做不到每晚一次','']
+]);
+add(4,'安防设施','小区有哪些监控和门禁设施在运行？','按实际启用的设施选择。周界报警指有人翻越围墙或围栏时会发出警报。',[
+  [6,'全天有人值守，单元口及主要道路出入口有监控，另有可视对讲、全封闭周界报警和门禁卡','全天值守，指定位置监控、可视对讲、全封闭周界报警、智能卡'],
+  [5,'全天有人值守，有录像监控、楼宇对讲和周界报警','全天值守，录像监控、楼宇对讲、周界报警'],
+  [4,'全天有人值守，有录像监控和周界报警','全天值守，录像监控、周界报警'],
+  [3,'主出入口和主干道有录像监控','主出入口和主干道有录像监控'],
+  [2,'主出入口有录像监控','主出入口有录像监控'],
+  [1,'主出入口没有录像监控',null]
+]);
+add(4,'停车管理','小区里有人专门巡查和协助停车吗？','看小区内部的停车服务，门口收费或抬杆不算专人巡查。',[
+  [5,'全天 24 小时有专人巡查、协助停车','全天有专人巡视并协助停车'],
+  [4,'有专人巡查、协助停车，但不覆盖全天','有专人巡视并协助停车'],
+  [1,'没有专人巡查和协助停车',null]
+],'小区没有公共停车区域');
+
+const TOTAL = questions.length;
+const indexes = sections.map((_,s)=>questions.filter(q=>q.section===s));
+const official = 'https://dpc.wuxi.gov.cn/doc/';
+const source = official + '2020/03/18/3296335.shtml';
+const extension = official + '2025/03/06/4519874.shtml';
+const trial = g=>official + '2014/12/06/' + (3296325+g) + '.shtml';
+const known = (q, answers)=> q.bands[answers[q.id]];
+const standard = (q, g)=> q.bands.find(b=>b.lo<=g && b.hi>=g);
+const isDone = (q, answers)=>answers[q.id]!==null;
+const groupName = s=>sections[s][0];
+const gradeText = gs=>gs.length===1 ? grades[gs[0]] : gs[0]===0 ? '一级或以下' : grades[gs[0]]+'至'+grades[gs[gs.length-1]];
+const money = g=>prices[g].toFixed(2);
+
+// 自测独立使用的区间距离法。共用同一答案的几个等级同等匹配，不把它们一律算成最高档。
+function estimate(answers, items=questions) {
+  const included=items.filter(q=>known(q,answers));
+  const covered=new Set(included.map(q=>q.section)).size;
+  const costs=grades.map((_,g)=>included.reduce((sum,q)=>{
+    const b=known(q,answers);
+    return sum + Math.max(b.lo-g,0,g-b.hi)**2;
+  },0));
+  const best=Math.min(...costs);
+  const levels=costs.map((x,i)=>x===best?i:-1).filter(x=>x>=0);
+  return {count:included.length,covered,levels,costs,ready:included.length>=5 && covered>=3};
+}
+function compare(q,answers,g) {
+  const answer=known(q,answers), target=standard(q,g);
+  if(answers[q.id]==='na') return 'na';
+  if(!answer) return 'unknown';
+  if(!target.target) return 'unspecified';
+  return answer.hi<g ? 'gap' : 'pass';
+}
+
+const $=s=>document.querySelector(s);
+const sheet=$('#sheet'), modal=$('#modal'), live=$('#live');
+const icon=n=>`<svg aria-hidden="true" class="ic"><use href="#ic-${n}"/></svg>`;
+const link=(url,name)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${name}${icon('external')}</a>`;
+const pad=n=>String(n).padStart(2,'0');
+const LETTERS='ABCDEFGH';
+document.querySelectorAll('[data-ic]').forEach(el=>el.outerHTML=icon(el.dataset.ic));
+const key='wuxi.estate.quiz.2026.v1';
+const empty=()=>({answers:Array(TOTAL).fill(null),pos:0,page:'quiz'});
+let stored=true, state=empty();
+function restore(){
+  try{
+    const old=JSON.parse(localStorage.getItem(key));
+    if(!old || !Array.isArray(old.answers) || old.answers.length!==TOTAL) return;
+    if(!old.answers.every((a,i)=>a===null||a==='skip'||(a==='na'&&!!questions[i].na)||(Number.isInteger(a)&&!!questions[i].bands[a])))return;
+    state.answers=old.answers;
+    if(Number.isInteger(old.pos)&&questions[old.pos])state.pos=old.pos;
+    if(old.page==='report' && count())state.page='report';
+  }catch{stored=false;}
+}
+function save(){
+  try{
+    if(count())localStorage.setItem(key,JSON.stringify(state));
+    else localStorage.removeItem(key);
+    stored=true;
+  }catch{stored=false;}
+}
+const count=()=>state.answers.filter(a=>a!==null).length;
+const marked=q=>isDone(q,state.answers);
+const hasAnswer=q=>!!known(q,state.answers);
+const answerText=q=>known(q,state.answers)?.label || (state.answers[q.id]==='na'?q.na:marked(q)?'不清楚，已跳过':'未作答');
+const numAnswered=group=>group.filter(marked).length;
+const groupFirst=s=>(indexes[s].find(q=>!marked(q))||indexes[s][0]).id;
+const unresolved=()=>questions.filter(q=>!hasAnswer(q)&&state.answers[q.id]!=='na');
+let returnToReport=false,compareGrade=0,filter='all',toastTimer;
+function notice(s){
+  const t=$('#toast');
+  t.textContent=s;t.hidden=false;live.textContent=s;
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>{t.hidden=true;},2300);
+}
+function saveText(){return stored?'答题进度自动保存在本机':'当前浏览器不支持保存进度';}
+function sidebar(){
+  const n=count(), percent=Math.round(n/TOTAL*100);
+  return `<aside class="side">
+    <div class="card tracker">
+      <div class="track-head"><h2>答题进度</h2><span><b>${n}</b> / ${TOTAL}</span></div>
+      <div class="rail" role="progressbar" aria-label="已作答（含跳过和不适用）" aria-valuemin="0" aria-valuemax="${TOTAL}" aria-valuenow="${n}"><div style="width:${percent}%"></div></div>
+      <nav class="groups" aria-label="按服务类别跳转">
+        ${sections.map(([name,ic],s)=>{
+          const group=indexes[s], completed=numAnswered(group);
+          return `<button class="group" data-do="jump" data-id="${groupFirst(s)}" ${questions[state.pos].section===s?'aria-current="step"':''}>
+             ${icon(ic)}<span>${name}</span><span class="subcount">${completed}/${group.length}</span>
+          </button>`;
+        }).join('')}
+      </nav>
+      <div class="restart"><button class="textbtn" data-do="restart">${icon('reset')}重新测评</button></div>
+    </div>
+    <div class="local">${icon('lock')}<span>${saveText()}</span></div>
+  </aside>`;
+}
+function choice(q,value,label,i){
+  const active=state.answers[q.id]===value;
+  return `<label class="choice${active?' chosen':''}"><input type="radio" name="answer" value="${value}" ${active?'checked':''}>
+     <span class="keylet" aria-hidden="true">${LETTERS[i]}</span><span>${label}</span><span class="tick">${icon('check')}</span></label>`;
+}
+function actionText(){
+  if(returnToReport)return '更新结果';
+  if(count()===TOTAL)return '查看结果';
+  if(state.pos===TOTAL-1 && state.answers[state.pos]===null && count()===TOTAL-1)return '查看结果';
+  return state.pos===TOTAL-1?'继续答题':'下一题';
+}
+function questionView(){
+  const q=questions[state.pos], n=count(), skipped=state.answers[q.id]==='skip';
+  return `<section class="card quiz" aria-labelledby="questionTitle">
+    <div class="q-top">
+      <div class="tagline"><span class="tag">${groupName(q.section)}</span><span class="q-index">第 <b>${pad(q.id+1)}</b> 题 <span class="m-total">/ ${TOTAL}</span></span></div>
+      <button type="button" class="textbtn gridbtn" data-do="map">${icon('grid')}答题卡</button>
+    </div>
+    <div class="mobile-progress" role="progressbar" aria-label="已作答 ${n} 题" aria-valuenow="${n}" aria-valuemin="0" aria-valuemax="${TOTAL}"><span style="width:${n/TOTAL*100}%"></span></div>
+    <h2 id="questionTitle" tabindex="-1">${q.title}</h2>
+    <p id="hint">${q.help}</p>
+    <div class="answers" role="radiogroup" aria-labelledby="questionTitle" aria-describedby="hint">
+      ${q.bands.map((b,i)=>choice(q,i,b.label,i)).join('')}
+      ${q.na?choice(q,'na','不适用，'+q.na,q.bands.length):''}
+    </div>
+    <div class="q-foot">
+      <button data-do="${returnToReport?'cancelEdit':'prev'}" class="btn secondary" ${!returnToReport&&!q.id?'disabled':''}>${icon('left')}${returnToReport?'返回结果':'上一题'}</button>
+      <div class="forward">
+        <button data-do="skip" class="textbtn uncertain${skipped?' skipped':''}">${skipped?'已跳过':'不清楚，跳过'}</button>
+        <button data-do="next" class="btn primary"><span>${actionText()}</span>${icon('right')}</button>
+      </div>
+    </div>
+  </section>`;
+}
+function topText(report){
+  $('#mainTitle').textContent=report?'物业服务自测报告':'小区物业服务等级自测';
+  $('#tagline').textContent=report?'根据你观察到的服务情况，对照无锡市一至七级服务标准。':'按小区日常服务情况作答，了解最接近的服务等级和参考收费。';
+  $('#facts').hidden=report;
+  document.body.classList.toggle('show-report',report);
+  sheet.classList.toggle('report-mode',report);
+}
+function render(move=false){
+  const report=state.page==='report';
+  topText(report);
+  sheet.innerHTML=report?reportView():sidebar()+questionView();
+  if(move){
+    const head=report?$('#reportTitle'):$('#questionTitle');
+    head?.focus({preventScroll:true});
+    const box=sheet.getBoundingClientRect();
+    const quizTop=box.top+window.scrollY;
+    const quizBottom=report?0:$('.quiz').getBoundingClientRect().bottom+window.scrollY;
+    const target=quizBottom<=window.innerHeight?0:Math.min(quizTop-12,quizBottom-window.innerHeight+16);
+    window.scrollTo(0,Math.max(0,target));
+  }
+}
+function pick(value){
+  $('#toast').hidden=true;
+  state.answers[state.pos]=value;
+  save();
+  document.querySelectorAll('.choice').forEach(el=>el.classList.toggle('chosen',el.querySelector('input').checked));
+  $('.side').outerHTML=sidebar();
+  const bar=$('.mobile-progress');
+  bar.firstElementChild.style.width=(100*count()/TOTAL)+'%';bar.setAttribute('aria-valuenow',count());bar.setAttribute('aria-label','已作答 '+count()+' 题');
+  $('.uncertain').classList.remove('skipped');
+  $('.uncertain').textContent='不清楚，跳过';
+  $('[data-do="next"] span').textContent=actionText();
+}
+let editStart=null;
+function jump(i,edit=false){
+  if(!questions[i]) return;
+  $('#toast').hidden=true;
+  returnToReport=edit;
+  if(edit)editStart=state.answers[i];
+  state.page='quiz';state.pos=i;save();render(true);
+}
+function report(keep=false){
+  state.page='report';
+  if(!keep){compareGrade=0;filter='all';}
+  returnToReport=false;save();render(true);
+}
+function next(skip=false){
+  if(skip){state.answers[state.pos]='skip';save();}
+  if(state.answers[state.pos]===null){notice('请先选择一项，或点击“不清楚，跳过”');return;}
+  if(returnToReport||count()===TOTAL){report();return;}
+  let i=state.pos+1;
+  if(i===TOTAL || state.answers[i]!==null){
+    const first=questions.find(q=>q.id>state.pos && !marked(q))||questions.find(q=>!marked(q));
+    i=first.id;
+  }
+  jump(i);
+}
+function show(title,content,kind=''){
+  if(modal.open)modal.close();
+  modal.className=kind;
+  modal.innerHTML=`<div class="modal-head"><h2 id="modalTitle">${title}</h2><button class="close" aria-label="关闭" data-do="close" autofocus>${icon('cross')}</button></div><div class="modal-content">${content}</div>`;
+  modal.showModal();
+  modal.querySelector('.modal-content').scrollTop=0;
+}
+function mapView(){
+  const done=count(),real=questions.filter(hasAnswer).length, hasSkips=state.answers.includes('skip');
+  show('答题卡',`<p class="summaryline">已完成 <b>${done} / ${TOTAL}</b> 题，其中 ${real} 题参与匹配。点击题号可查看或修改答案。</p>
+    <div class="legend"><span><i class="ok"></i>已选</span><span><i class="skip"></i>不清楚</span><span><i class="na"></i>不适用</span><span><i></i>未答</span></div>
+    ${indexes.map((qs,s)=>`<div class="maprow"><h3>${icon(sections[s][1])}${groupName(s)}</h3><div>${qs.map(q=>{
+      const v=state.answers[q.id], cls=hasAnswer(q)?'ok':v||'';
+      return `<button class="${cls} ${q.id===state.pos?'here':''}" data-do="jump" data-id="${q.id}" title="${q.topic} · ${answerText(q)}" aria-label="第 ${q.id+1} 题，${q.topic}，${answerText(q)}">${pad(q.id+1)}</button>`;
+    }).join('')}</div></div>`).join('')}
+    <div class="mapfoot">
+     ${hasSkips?`<button class="textbtn" data-do="jump" data-id="${state.answers.indexOf('skip')}">补答跳过的题</button>`:'<span></span>'}
+     <button class="btn primary" data-do="report" ${!done?'disabled':''}>${done===TOTAL?'查看结果':'查看当前结果'}${icon('right')}</button>
+    </div>`,'map');
+}
+
+const scope='无锡市区普通住宅在业主大会成立前，前期物业公共服务费实行政府指导价。业主大会成立后实行市场调节价，实际收费请核对合同和公示。';
+const feesNote='以下为每平方米建筑面积每月的物业公共服务指导价，不含另列的电梯运行维护费、公共能耗费和停车费。';
+function showSources(){
+  return `<div class="sources">
+    <h3>文件来源</h3>
+    <p>${link(source,'无锡市物业服务收费管理实施办法')}</p>
+    <p class="source-sub">锡发改规〔2020〕1 号，参见第六、十、十二、十五条和附件二。${link(extension,'延长有效期公告')}载明有效期至 2027 年 4 月 1 日，使用时请核对最新规定。</p>
+    <p>${link(trial(7),'2014 年试行七级服务标准')}　${link(trial(8),'原分级收费表')}</p>
+    <p class="source-sub">2014 年的办法已由 2020 年办法替代。题目采用 2020 年附件二中与原七档标准相同的服务指标。打开原文需要联网。</p>
+  </div>`;
+}
+function standards(){
+  show('服务等级与收费',`<p>${scope}</p><p>${feesNote}</p>
+    <table class="prices">
+      <thead><tr><th>等级</th><th>指导价<br>元/㎡·月</th><th>投诉答复处理</th><th>楼道清扫</th></tr></thead>
+      <tbody>${['有答复处理','1 周内','4 天内','3 天内','3 天内','2 天内','24 小时内'].map((t,i)=>`<tr>
+        <th>${grades[i+1]}</th><td>${money(i+1)}</td><td>${t}</td><td>${['每半月 1 次','每周 1 次','每周 1 次','每周 2 次','每天 1 次','每天 1 次','每天扫拖'][i]}</td></tr>`).join('')}</tbody>
+    </table>
+    <p class="fine">表中只列举两项服务。各等级还涉及人员、设施、服务记录等要求。</p>
+    <h3>按等级查阅 25 项指标</h3>
+    <div class="level-buttons">${grades.slice(1).map((g,i)=>`<button data-do="lookup" data-id="${i+1}" aria-pressed="${i===6}">${g}</button>`).join('')}</div>
+    <div id="lookup">${lookup(7)}</div>
+    ${showSources()}`,'references');
+}
+function lookup(g){
+  return `<div class="look-cap"><b>${grades[g]} · ${money(g)} 元/㎡·月</b>${link(trial(g),'查看原试行标准')}</div>
+    ${indexes.map((qs,i)=>`<details class="look-block" ${i===0?'open':''}><summary>${groupName(i)}${icon('down')}</summary>
+    <dl>${qs.map(q=>`<div><dt>${q.topic}</dt><dd>${standard(q,g).target||'该级未单列本项要求'}</dd></div>`).join('')}</dl></details>`).join('')}`;
+}
+function method(){
+  return `<div class="method">
+    <h3>怎样得到参考等级？</h3>
+    <p>这是一套自测算法，文件没有规定问卷评分公式。每道有效题权重相同，不按收费金额反推等级。</p>
+    <ol>
+      <li>先将每项回答对应到一段等级。例如急修半小时内到场对应四至七级。某级没有单列频次时，低频选项仅用于区分更高档的明确要求。</li>
+      <li>逐一比较各等级。落在回答区间内记 0，区间外每相差 1 级记距离 1。将各题距离的平方相加，合计最小的等级最接近。并列时显示整个区间。</li>
+      <li>部分选项连一级的明确要求也未达到，自测按 0 计算。若最接近 0，显示“低于一级”，没有对应的政府指导价。</li>
+      <li>未答、跳过和不适用的题都不参与计算。至少有 5 道有效回答、覆盖 3 类服务才给出综合估计，这是本工具为减少误判设置的门槛。</li>
+    </ol>
+    <p>某一类服务的对照仅使用该类回答。综合结果允许各项有高有低，逐项差距请看报告中的对照表。题目只抽取部分指标，不能代替完整履约核查或官方认定。</p>
+  </div>`;
+}
+function info(){
+  show('测评说明',`<h3>按平时的情况回答</h3>
+    <p>共 25 道单选题，涉及综合服务、清洁管理、设施维护、绿化养护和安全防范。请选平时能稳定做到的一项。多项符合时从上往下选第一项。</p>
+    <p>不清楚可以先跳过。小区没有电梯、车库或水景等设施时选“不适用”。从答题卡可以补答，也可以提前查看当前结果。</p>
+    <p>可以用字母 A 至 H 选择答案，用回车键继续。答题和计算在本机完成。若浏览器允许，进度将自动保存在此浏览器，重新测评会清除本次记录。</p>
+    ${method()}<h3>指导价适用范围</h3><p>${scope}</p>${showSources()}`,'references');
+}
+function restart(){
+  if(!count()){jump(0);return;}
+  show('重新测评？',`<p>重新开始会清空本机保存的本次答案和结果。</p>
+    <div class="confirm"><button class="btn secondary" data-do="close">取消</button><button class="btn primary" data-do="reset">清空并开始</button></div>`,'confirm-box');
+}
+
+const statusNames={pass:'同档或更高',gap:'有差距',unknown:'待核实',na:'不适用',unspecified:'未单列'};
+function findings(levels){
+  const g=Math.max(1,levels[0]);
+  const gaps=questions.filter(q=>compare(q,state.answers,g)==='gap')
+    .sort((a,b)=>known(a,state.answers).hi-known(b,state.answers).hi);
+  const lead=levels.length>1?'多个档位的匹配结果并列。':'';
+  if(!gaps.length)return lead+'在你提供的有效回答中，未发现低于'+grades[g]+'相应档位的项目。';
+  const points=gaps.slice(0,3).map(q=>q.topic).join('、');
+  return lead+`对照${grades[g]}，有 ${gaps.length} 项存在差距。建议先核对${points}。`;
+}
+function gradePrice(levels){
+  const active=levels.filter(Boolean);
+  if(!active.length||!levels[0])return '';
+  return (active.length>1 ? money(active[0])+' – '+money(active[active.length-1]) : money(active[0]));
+}
+function groupReport(){
+  return `<section class="card summary"><h2>${icon('chart')}各类服务对照</h2>
+    <div class="group-results">${indexes.map((qs,i)=>{
+      const s=estimate(state.answers,qs), n=s.count, a=s.levels[0],b=s.levels[s.levels.length-1];
+      return `<div class="group-result"><div class="category">${icon(sections[i][1])}${groupName(i)}</div>
+        <span class="num">${n} 题</span>
+        <div aria-hidden="true" class="scale">${Array.from({length:7},(_,k)=>`<i class="${!n||k+1>b?'':k+1<a?'under':'hit'}"></i>`).join('')}</div>
+        <strong>${n?gradeText(s.levels):'暂无数据'}</strong></div>`;
+    }).join('')}</div>
+    <p class="fine">按每类有效回答单独匹配。深色格表示最接近的等级，左起依次为一至七级。</p>
+    </section>`;
+}
+function reportView(){
+  const result=estimate(state.answers);
+  const {levels,count:n,covered,ready}=result;
+  const open=unresolved();
+  const price=gradePrice(levels), missing=TOTAL-count(), skipped=state.answers.filter(x=>x==='skip').length;
+  const na=state.answers.filter(x=>x==='na').length;
+  const title=ready ? gradeText(levels) : '暂时无法判断';
+  if(!compareGrade)compareGrade=ready?Math.max(1,levels[0]):1;
+  const follow=ready?findings(levels):'自测需要至少 5 道有效回答，并覆盖至少 3 类服务。请补充其他类别中能确认的情况。';
+  const firstOpen=open.find(q=>!questions.some(other=>other.section===q.section && hasAnswer(other)))||open[0];
+  return `<div class="report">
+    <section class="card result-head">
+      <div class="result-pair">
+        <div><span class="result-label">${ready?'最接近的服务等级':'有效信息不足'}</span>
+          <h2 id="reportTitle" tabindex="-1">${title}</h2>
+        </div>
+        ${ready&&price?`<div class="fee"><span class="result-label">前期物业公共服务指导价</span>
+          <p><strong>${price}</strong> 元/㎡·月</p></div>`:''}
+      </div>
+      <p class="counts">有效回答 <strong>${n}</strong> 题，覆盖 <strong>${covered}</strong> 类服务<span>　</span>跳过 ${skipped} 题 · 不适用 ${na} 题 · 未答 ${missing} 题</p>
+      <p class="summary-note">${follow}</p>
+      ${ready?`<div class="scope-note">${icon('note')}<p>这是根据部分指标估算的结果，不能作为正式定级或核定收费的依据。${scope}指导价不含另列的电梯运行维护费、公共能耗费和停车费。</p></div>`:''}
+      <div class="result-actions">
+        ${firstOpen?`<button class="btn primary" data-do="jump" data-id="${firstOpen.id}">${icon('edit')}补充回答（${open.length}）</button>`:''}
+        <button class="btn secondary" data-do="map">${icon('grid')}答题卡</button>
+        <button class="btn secondary" data-do="print">${icon('print')}打印报告</button>
+        <button class="textbtn" data-do="restart">${icon('reset')}重新测评</button>
+      </div>
+    </section>
+    ${ready?groupReport():''}
+    <section class="card compare-section">
+      <div class="compare-header"><h2>${icon('clipboard')}逐项对照</h2>
+        <label>对照等级 <select id="compareGrade">${grades.slice(1).map((g,i)=>`<option value="${i+1}" ${i+1===compareGrade?'selected':''}>${g}</option>`).join('')}</select></label>
+      </div>
+      <p class="print-compare">以下与${grades[compareGrade]}标准对照。</p>
+      <p class="fine">可选择合同约定等级，查看每一项的差距。切换等级不会改变自测结果。</p>
+      <div id="comparison">${comparisonView()}</div>
+    </section>
+    <details class="card explanation"><summary>测评方法与文件依据${icon('down')}</summary>${method()}${showSources()}</details>
+  </div>`;
+}
+function comparisonView(){
+  const g=compareGrade, status=questions.map(q=>compare(q,state.answers,g));
+  const counts=k=>status.filter(s=>k==='all'||s===k).length;
+  const all=questions.map(q=>{
+    const s=status[q.id];
+    return `<div class="compare-row" data-status="${s}" ${filter!=='all' && s!==filter?'hidden':''}>
+      <div class="item-title"><span>${pad(q.id+1)}</span>${q.topic}</div>
+      <div class="your-answer"><small>你的回答</small>${answerText(q)}</div>
+      <div class="req"><small>${grades[g]}要求</small>${standard(q,g).target||'未单列此项要求'}</div>
+      <div class="statusbox"><span class="status ${s}">${statusNames[s]}</span><button class="textbtn" data-do="edit" data-id="${q.id}" aria-label="修改第 ${q.id+1} 题">${hasAnswer(q)||state.answers[q.id]==='na'?'修改':'补答'}</button></div>
+    </div>`;
+  }).join('');
+  return `<div class="filters" role="group" aria-label="筛选对照项目">${['all','gap','unknown','pass','na','unspecified'].map(k=>`<button data-do="filter" data-filter="${k}" aria-pressed="${k===filter}">${k==='all'?'全部':statusNames[k]} ${counts(k)}</button>`).join('')}</div>
+    <div class="table-head"><span>服务项目</span><span>你的回答</span><span>${grades[g]}要求</span><span>对照结果</span></div>
+    <div class="rows">${all}</div>
+    ${!counts(filter)?'<p class="empty-list">此分类下暂无项目。</p>':''}
+    <p class="fine endnote">“同档或更高”指答案所对应的档位。不同档位的细项可能有区别，仍需查阅原文逐条核实。“未单列”表示该级文件没有单独列出本题所问的指标。</p>`;
+}
+function refreshComparison(){
+  $('#comparison').innerHTML=comparisonView();
+  $('.print-compare').textContent='以下与'+grades[compareGrade]+'标准对照。';
+}
+
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.name==='answer')pick(t.value==='na'?'na':Number(t.value));
+  if(t.id==='compareGrade'){compareGrade=Number(t.value);filter='all';refreshComparison();}
+});
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('button[data-do]');
+  if(!btn||btn.disabled)return;
+  const action=btn.dataset.do, id=Number(btn.dataset.id);
+  if(modal.open && !['close','lookup'].includes(action))modal.close();
+  switch(action){
+    case 'info':info();break;
+    case 'standards':standards();break;
+    case 'map':mapView();break;
+    case 'jump':jump(id);break;
+    case 'lookup':
+      modal.querySelectorAll('[data-do="lookup"]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+      $('#lookup').innerHTML=lookup(id);break;
+    case 'close':modal.close();break;
+    case 'prev':jump(state.pos-1);break;
+    case 'skip':next(true);break;
+    case 'next':next();break;
+    case 'report':report();break;
+    case 'edit':jump(id,true);break;
+    case 'cancelEdit':state.answers[state.pos]=editStart;report(true);break;
+    case 'restart':restart();break;
+    case 'reset':state=empty();compareGrade=0;filter='all';jump(0);break;
+    case 'print':window.print();break;
+    case 'filter':
+      filter=btn.dataset.filter;refreshComparison();
+      $('#comparison [data-filter="'+filter+'"]').focus({preventScroll:true});break;
+  }
+});
+modal.addEventListener('click',e=>{
+  if(e.target!==modal)return;
+  const r=modal.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();
+});
+document.addEventListener('keydown',e=>{
+  if(modal.open||state.page!=='quiz'||e.ctrlKey||e.metaKey||e.altKey||e.isComposing||e.repeat)return;
+  if(e.key==='Enter'&&!e.target.closest('button, a, summary')){
+    e.preventDefault();next();return;
+  }
+  if(e.key.length===1){
+    const index=LETTERS.indexOf(e.key.toUpperCase());
+    const opt=document.querySelectorAll('.choice input')[index];
+    if(opt){e.preventDefault();opt.focus({preventScroll:true});opt.click();}
+  }
+});
+restore();
+save();
+render();
+</script>
+</body>
+</html>
